@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Emi ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    /* Modos de Fondo */
+    body.theme-lila-1 {
+      background: radial-gradient(circle at 50% 30%, #f5f3ff 0%, #e0e7ff 50%, #ddd6fe 100%);
+      color: #2e1065;
+    }
+
+    body.theme-azul {
+      background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0f172a 60%, #020617 100%);
+      color: #f8fafc;
+    }
+
+    body.theme-lila-2 {
+      background: radial-gradient(circle at 50% 40%, #faf5ff 0%, #f3e8ff 40%, #e9d5ff 100%);
+      color: #3b0764;
+    }
+
+    /* Fondo de Partículas */
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Tarjeta Principal */
+    .container {
+      width: 90%;
+      max-width: 680px;
+      z-index: 10;
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(25px) scale(0.97);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 28px;
+      padding: 40px 35px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .theme-azul .screen {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(56, 189, 248, 0.1);
+    }
+
+    .screen.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Textos */
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .theme-lila-1 .card-title, .theme-lila-2 .card-title { color: #6d28d9; }
+    .theme-azul .card-title { color: #7dd3fc; }
+
+    .message-text {
+      font-size: 1.18rem;
+      line-height: 1.85;
+      margin-bottom: 35px;
+      font-weight: 400;
+    }
+
+    .theme-lila-1 .message-text, .theme-lila-2 .message-text { color: #374151; }
+    .theme-azul .message-text { color: #e2e8f0; }
+
+    /* Botones */
+    .btn-next {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      outline: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .btn-lila {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      color: white;
+    }
+
+    .btn-lila:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 15px 30px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-azul {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #0f172a;
+    }
+
+    .btn-azul:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 15px 30px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Bailarina Animada */
+    .ballerina-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .ballerina {
+      position: absolute;
+      width: 85px;
+      height: 85px;
+      background: url('https://cdn-icons-png.flaticon.com/512/3468/3468377.png') no-repeat center center / contain;
+      filter: drop-shadow(0 10px 15px rgba(139, 92, 246, 0.3));
+      animation: floatDance 12s infinite ease-in-out;
+    }
+
+    @keyframes floatDance {
+      0% { top: 10%; left: 8%; transform: rotate(0deg) scale(1); }
+      25% { top: 70%; left: 80%; transform: rotate(18deg) scale(1.15); }
+      50% { top: 75%; left: 10%; transform: rotate(-15deg) scale(0.95); }
+      75% { top: 15%; left: 75%; transform: rotate(12deg) scale(1.1); }
+      100% { top: 10%; left: 8%; transform: rotate(0deg) scale(1); }
+    }
+
+    /* I Loviu & Corazón Grande */
+    .big-iloviu {
+      font-family: 'Caveat', cursive;
+      font-size: 4.8rem;
+      font-weight: 700;
+      color: #e11d48;
+      margin: 25px 0 15px 0;
+      text-shadow: 0 4px 15px rgba(225, 29, 72, 0.2);
+      animation: pulseText 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .heart-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .heart-card {
+      position: relative;
+      width: 280px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: heartBeat 1.4s infinite ease-in-out;
+    }
+
+    .heart-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 15px 30px rgba(225, 29, 72, 0.45));
+    }
+
+    .heart-text {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+      font-size: 1.12rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 0 32px;
+      line-height: 1.45;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    @keyframes heartBeat {
+      0% { transform: scale(1); }
+      14% { transform: scale(1.08); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.08); }
+      70% { transform: scale(1); }
+    }
+
+    @media (max-width: 500px) {
+      .screen { padding: 30px 22px; }
+      .message-text { font-size: 1.05rem; }
+      .big-iloviu { font-size: 3.8rem; }
+      .heart-card { width: 240px; height: 220px; }
+      .heart-text { font-size: 0.98rem; padding: 0 25px; }
+    }
+  </style>
+</head>
+<body class="theme-lila-1">
+
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="ballerina-container" id="ballerinaContainer" style="display: none;">
+    <div class="ballerina"></div>
+  </div>
+
+  <div class="container">
+    
+    <!-- PANTALLA 1 -->
+    <div id="pantalla1" class="screen active">
+      <div class="card-title">Para la persona más especial... ✨</div>
+      <p class="message-text">
+        Querida Emi, sé que es pronto, pero estoy tan seguro de lo nuestro que te puedo decir que sos el amor de mi vida.
+      </p>
+      <button class="btn-next btn-lila" onclick="nextScreen(2, 'theme-azul')">
+        <span>Seguir leyendo</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+
+    <!-- PANTALLA 2 -->
+    <div id="pantalla2" class="screen">
+      <div class="card-title">Lo que siento por vos 💙</div>
+      <p class="message-text">
+        Sé que todavía no somos novios, pero lo nuestro lo siento tan real y tan genuino que para mí sos el amor que quiero toda mi vida y la futura madre de mis hijos.
+      </p>
+      <button class="btn-next btn-azul" onclick="nextScreen(3, 'theme-lila-2')">
+        <span>Tengo algo más que decirte</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+
+    <!-- PANTALLA 3 -->
+    <div id="pantalla3" class="screen">
+      <p class="message-text">
+        Sé que te molesta que te pida perdón, pero quería agradecerte por alegrar mis días más oscuros y estar conmigo hasta en los momentos más malos, sos el amor que toda mi vida busqué y espero que nunca jamás sientas lo contrario, sin importar cómo me sienta, siempre te voy a demostrar con cada cosita que sos lo que quiero en esta vida.
+      </p>
+
+      <div class="big-iloviu">i loviu</div>
+
+      <div class="heart-wrapper">
+        <div class="heart-card">
+          <svg class="heart-svg" viewBox="0 0 24 24" fill="#e11d48">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <div class="heart-text">
+            nuestro amor será eterno, en las buenas y en las malas
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function nextScreen(screenNum, themeClass) {
+      const currentActive = document.querySelector('.screen.active');
+      if(currentActive) {
+        currentActive.style.opacity = '0';
+        currentActive.style.transform = 'translateY(-20px) scale(0.95)';
+        
+        setTimeout(() => {
+          currentActive.classList.remove('active');
+          document.body.className = themeClass;
+          
+          const nextTarget = document.getElementById('pantalla' + screenNum);
+          nextTarget.classList.add('active');
+          
+          if(screenNum === 3) {
+            document.getElementById('ballerinaContainer').style.display = 'block';
+          }
+        }, 400);
+      }
+    }
+
+    /* Sistema de Partículas Flotantes */
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height + height;
+        this.size = Math.random() * 14 + 6;
+        this.speedY = Math.random() * 1.2 + 0.4;
+        this.speedX = Math.sin(Math.random() * Math.PI) * 0.8;
+        this.opacity = Math.random() * 0.5 + 0.3;
+        this.rotation = Math.random() * 360;
+        this.rotSpeed = (Math.random() - 0.5) * 1.5;
+        this.isHeart = Math.random() > 0.4;
+      }
+      update() {
+        this.y -= this.speedY;
+        this.x += this.speedX;
+        this.rotation += this.rotSpeed;
+        if (this.y < -30) { this.reset(); this.y = height + 20; }
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.rotation * Math.PI) / 180);
+        ctx.globalAlpha = this.opacity;
+        const isAzul = document.body.classList.contains('theme-azul');
+
+        if (this.isHeart) {
+          ctx.fillStyle = isAzul ? '#38BDF8' : '#C084FC';
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(-this.size/2, -this.size/2, -this.size, this.size/3, 0, this.size);
+          ctx.bezierCurveTo(this.size, this.size/3, this.size/2, -this.size/2, 0, 0);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = isAzul ? 'rgba(255,255,255,0.6)' : 'rgba(216, 180, 248, 0.6)';
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size / 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 35; i++) particles.push(new Particle());
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
